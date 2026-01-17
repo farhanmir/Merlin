@@ -4,6 +4,7 @@ import asyncio
 from typing import Optional
 
 import httpx
+
 from merlin.core.config import get_settings
 
 # Optional: Playwright for web automation (install with: pip install playwright)

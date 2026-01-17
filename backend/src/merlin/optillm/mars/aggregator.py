@@ -6,13 +6,14 @@ Implements recursive self-aggregation for combining and refining solutions
 import asyncio
 import logging
 import random
-from typing import Dict, Any, List, Tuple, Optional
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from typing import Any, Dict, List, Optional, Tuple
 
 from optillm import conversation_logger
-from .workspace import MARSWorkspace, AgentSolution
-from .prompts import SINGLE_REFINEMENT_PROMPT, MULTI_AGGREGATION_PROMPT
+
+from .prompts import MULTI_AGGREGATION_PROMPT, SINGLE_REFINEMENT_PROMPT
+from .workspace import AgentSolution, MARSWorkspace
 
 logger = logging.getLogger(__name__)
 

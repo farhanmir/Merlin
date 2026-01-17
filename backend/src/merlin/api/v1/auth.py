@@ -3,10 +3,11 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
+
 from merlin.api.deps import SessionDep
 from merlin.core.security import create_access_token, hash_password, verify_password
 from merlin.repositories.user_repo import UserRepository
-from merlin.schemas.auth import Token, UserLogin, UserRegister, UserResponse
+from merlin.schemas.auth import Token, UserLogin, UserRegister
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 

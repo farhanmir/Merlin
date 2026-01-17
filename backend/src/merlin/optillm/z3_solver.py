@@ -1,16 +1,18 @@
-from typing import Dict, Any
-from z3 import *
-import sympy
-import io
-import re
-import contextlib
-import logging
 import ast
+import contextlib
+import io
+import logging
 import math
 import multiprocessing
+import re
 import traceback
+from typing import Any, Dict
+
+import sympy
+from z3 import *
+
 from merlin import optillm
-from merlin.optillm import conversation_logger
+
 
 class TimeoutException(Exception):
     pass
@@ -54,11 +56,9 @@ def prepare_safe_globals():
     return safe_globals
 
 def execute_code_in_process(code: str):
-    import z3
-    import sympy
-    import math
-    import itertools
     from fractions import Fraction
+
+    import z3
 
     safe_globals = prepare_safe_globals()
     

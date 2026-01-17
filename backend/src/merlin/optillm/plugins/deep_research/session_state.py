@@ -5,7 +5,9 @@ Session state management for deep research to handle concurrent requests
 import threading
 import time
 from typing import Dict, Optional
+
 from optillm.plugins.web_search_plugin import BrowserSessionManager
+
 
 class ResearchSessionState:
     """

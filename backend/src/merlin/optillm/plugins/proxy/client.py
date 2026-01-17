@@ -1,15 +1,14 @@
 """
 ProxyClient implementation for load balancing across multiple LLM providers.
 """
-import time
 import logging
-import random
-from typing import Dict, List, Any, Optional
-import concurrent.futures
 import threading
-from openai import OpenAI, AzureOpenAI
-from optillm.plugins.proxy.routing import RouterFactory
+import time
+from typing import Dict, Optional
+
+from openai import AzureOpenAI, OpenAI
 from optillm.plugins.proxy.health import HealthChecker
+from optillm.plugins.proxy.routing import RouterFactory
 
 logger = logging.getLogger(__name__)
 
@@ -184,7 +183,7 @@ class ProxyClient:
                 return self._system_message_support_cache[cache_key]
             
             try:
-                test_response = provider.client.chat.completions.create(
+                provider.client.chat.completions.create(
                     model=model,
                     messages=[
                         {"role": "system", "content": "test"},

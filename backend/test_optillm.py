@@ -38,7 +38,7 @@ async def test_technique(service: OptiLLMService, technique: str):
         )
 
         print(f"\n✅ SUCCESS - {technique}")
-        print(f"\n📝 Response (first 500 chars):")
+        print("\n📝 Response (first 500 chars):")
         print("-" * 80)
         print(result[:500])
         if len(result) > 500:
@@ -57,7 +57,7 @@ async def test_technique(service: OptiLLMService, technique: str):
 async def test_no_techniques(service: OptiLLMService):
     """Test without any techniques (baseline)."""
     print(f"\n{'='*80}")
-    print(f"🎯 Testing BASELINE (No Techniques)")
+    print("🎯 Testing BASELINE (No Techniques)")
     print(f"{'='*80}")
 
     try:
@@ -69,8 +69,8 @@ async def test_no_techniques(service: OptiLLMService):
             techniques=[],
         )
 
-        print(f"\n✅ SUCCESS - Baseline")
-        print(f"\n📝 Response:")
+        print("\n✅ SUCCESS - Baseline")
+        print("\n📝 Response:")
         print("-" * 80)
         print(result)
         print("-" * 80)
@@ -78,7 +78,7 @@ async def test_no_techniques(service: OptiLLMService):
         return True, result
 
     except Exception as e:
-        print(f"\n❌ FAILED - Baseline")
+        print("\n❌ FAILED - Baseline")
         print(f"Error: {str(e)}")
         return False, str(e)
 
@@ -89,7 +89,7 @@ async def main():
     print("🧙 MERLIN OPTILLM TESTING SUITE")
     print("=" * 80)
     print(f"Model: {MODEL}")
-    print(f"Provider: Google Gemini")
+    print("Provider: Google Gemini")
     print(f"API Key: {'✓ Set' if GOOGLE_API_KEY else '✗ Not Set'}")
     print("=" * 80)
 
@@ -118,7 +118,7 @@ async def main():
 
         # Rate limiting - wait 5 seconds between techniques
         if i < len(techniques):
-            print(f"\n⏱️  Waiting 5 seconds for rate limiting...")
+            print("\n⏱️  Waiting 5 seconds for rate limiting...")
             await asyncio.sleep(5)
 
     # Summary
@@ -140,7 +140,7 @@ async def main():
             print(f"     Error: {results[tech]['result'][:100]}...")
 
     print("\n" + "=" * 80)
-    print(f"✨ Testing Complete!")
+    print("✨ Testing Complete!")
     print("=" * 80)
 
     # Return results for further analysis

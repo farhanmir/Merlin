@@ -33,6 +33,9 @@ from typing import AsyncGenerator
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+
 from merlin.api.health import router as health_router
 from merlin.api.v1.auth import router as auth_router
 from merlin.api.v1.chat import router as chat_router
@@ -42,8 +45,6 @@ from merlin.core.config import get_settings
 from merlin.core.rate_limit import limiter
 from merlin.core.security import decode_access_token
 from merlin.db.session import init_db
-from slowapi import _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
 
 
 @asynccontextmanager

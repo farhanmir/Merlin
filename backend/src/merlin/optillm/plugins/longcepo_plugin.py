@@ -5,9 +5,9 @@ LongCePO is an inference-time computation method designed to provide LLMs with t
 If you have any questions or want to contribute, please reach out to us on [cerebras.ai/discord](https://cerebras.ai/discord).
 """
 
+import importlib.util
 import os
 import sys
-import importlib.util
 from typing import Tuple
 
 SLUG = "longcepo"

@@ -2,33 +2,22 @@
 Main implementation of the System Prompt Learning (SPL) plugin.
 """
 
-import time
 import logging
-from typing import Tuple, Dict, List, Optional, Any
+import time
+from typing import Tuple
 
-from .strategy import Strategy, StrategyDatabase
-from .generation import (
-    classify_problem,
-    generate_strategy,
-    should_create_new_strategy
-)
-from .evaluation import (
-    select_relevant_strategies,
-    evaluate_strategy_effectiveness,
-    refine_strategy
-)
-from .utils import (
-    extract_thinking,
-    augment_system_prompt
-)
 from .config import (
     DEFAULT_MAX_TOKENS,
     MAINTENANCE_INTERVAL,
-    STRATEGY_MERGING_THRESHOLD,
-    MAX_STRATEGIES_PER_TYPE,
     MAX_STRATEGIES_FOR_INFERENCE,
-    MIN_SUCCESS_RATE_FOR_INFERENCE
+    MAX_STRATEGIES_PER_TYPE,
+    MIN_SUCCESS_RATE_FOR_INFERENCE,
+    STRATEGY_MERGING_THRESHOLD,
 )
+from .evaluation import evaluate_strategy_effectiveness, refine_strategy, select_relevant_strategies
+from .generation import classify_problem, generate_strategy, should_create_new_strategy
+from .strategy import StrategyDatabase
+from .utils import augment_system_prompt, extract_thinking
 
 # Setup logging
 logger = logging.getLogger(__name__)
@@ -109,7 +98,7 @@ def run_spl(system_prompt: str, initial_query: str, client, model: str, request_
         logger.info(f"Merged {merged_count} similar strategies")
         
         # 4.2 Limit strategies per problem type (applies storage limit, not inference limit)
-        limited_count = db.limit_strategies_per_type(max_per_type=MAX_STRATEGIES_PER_TYPE)
+        db.limit_strategies_per_type(max_per_type=MAX_STRATEGIES_PER_TYPE)
         
         # 4.3 Prune low-performing strategies
         pruned_count = db.prune_strategies()
@@ -133,7 +122,7 @@ def run_spl(system_prompt: str, initial_query: str, client, model: str, request_
         else:
             # Strategies exist but don't meet the minimum success rate
             logger.info(f"Strategies exist for problem type '{problem_type}' but none meet the minimum success rate threshold of {MIN_SUCCESS_RATE_FOR_INFERENCE:.2f}.")
-            logger.info(f"Enable learning mode with 'spl_learning=True' to improve strategies.")
+            logger.info("Enable learning mode with 'spl_learning=True' to improve strategies.")
         
         # Use the original system prompt without augmentation
         logger.info("Running without strategy augmentation - using base system prompt only.")

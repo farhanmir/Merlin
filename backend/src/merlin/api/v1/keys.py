@@ -21,6 +21,7 @@ Security:
 import httpx
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import Response
+
 from merlin.api.deps import CurrentUserDep, KeyRepoDep, SettingsDep
 from merlin.core.security import decrypt_api_key, encrypt_api_key
 from merlin.schemas.keys import ApiKeyCreate, ApiKeyList, ApiKeyResponse

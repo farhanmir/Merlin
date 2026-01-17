@@ -1,6 +1,6 @@
 import re
-from typing import Tuple
 from functools import partial
+from typing import Tuple
 
 # Use relative imports that work within the dynamically loaded module
 from .mapreduce import mapreduce

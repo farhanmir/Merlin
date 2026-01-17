@@ -7,7 +7,6 @@ from dataclasses import dataclass
 from typing import Any, Literal, Optional
 
 import yaml
-from cerebras.cloud.sdk import BadRequestError as CerebrasBadRequestError
 from openai import BadRequestError as OpenAIBadRequestError
 from openai import InternalServerError as OpenAIInternalServerError
 
@@ -335,7 +334,7 @@ def llm_call_reason_effort_fallback(
             if response is not None and finish_reason != "length":
                 return response, finish_reason, completion_tokens
             print(f"Reasoning fallback from {effort}, to lower one")
-        except (OpenAIBadRequestError, OpenAIInternalServerError) as e:
+        except (OpenAIBadRequestError, OpenAIInternalServerError):
             # After 2 retries at this reasoning effort level it failed with error 400/500, lower level
             print(
                 "400/500 persisted after retries at reasoning effort",
@@ -565,9 +564,9 @@ def generate_completion(
         messages.append({"role": "assistant", "content": response})
 
         plans.append(response)
-        cb_log[f"messages_planning_fallback_used"] = messages
+        cb_log["messages_planning_fallback_used"] = messages
         if cepo_config.print_output:
-            print(f"\nCePO: No plans generated successfully. Taking the fallback.\n")
+            print("\nCePO: No plans generated successfully. Taking the fallback.\n")
 
     # Step 3 - Review and consolidate plans
     plans_message = ""
@@ -673,7 +672,7 @@ def generate_completion(
 
     cb_log["messages"] = messages
     if cepo_config.print_output:
-        print(f"\nCePO: Answer generated for one bestofn_n attempt.")
+        print("\nCePO: Answer generated for one bestofn_n attempt.")
 
     return final_output, completion_tokens, cb_log
 
@@ -840,7 +839,7 @@ def generate_n_completions(
             cb_log[f"completion_{i}_completion_tokens"] = tokens_i
 
     if cepo_config.print_output:
-        print(f"\nCePO: All Answers generated!")
+        print("\nCePO: All Answers generated!")
 
     completions = [c if isinstance(c, str) else "" for c in completions]
     return completions, completion_tokens, cb_log

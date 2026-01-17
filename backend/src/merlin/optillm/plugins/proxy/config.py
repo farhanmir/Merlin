@@ -2,12 +2,13 @@
 Configuration management for the proxy plugin.
 Handles loading, validation, and environment variable interpolation.
 """
+import logging
 import os
 import re
-import yaml
-import logging
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Any, Dict, Optional
+
+import yaml
 
 logger = logging.getLogger(__name__)
 

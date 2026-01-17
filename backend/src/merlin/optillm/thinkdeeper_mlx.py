@@ -3,9 +3,9 @@ MLX-compatible implementation of ThinkDeeper
 Provides the same functionality as the PyTorch version but adapted for MLX framework
 """
 
-import random
-from typing import Tuple, Dict, Any, List
 import logging
+import random
+from typing import Any, Dict, List
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)

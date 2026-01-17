@@ -7,11 +7,12 @@ Implements various confidence metrics based on token-level probabilities:
 - Group Confidence: Sliding window averages
 """
 
+import logging
+from typing import Dict, Optional
+
+import numpy as np
 import torch
 import torch.nn.functional as F
-import numpy as np
-from typing import List, Dict, Tuple, Optional
-import logging
 
 logger = logging.getLogger(__name__)
 

@@ -3,8 +3,8 @@ Answer extraction utilities for MARS
 Extracts clean final answers from MARS synthesis output
 """
 
-import re
 import logging
+import re
 
 logger = logging.getLogger(__name__)
 

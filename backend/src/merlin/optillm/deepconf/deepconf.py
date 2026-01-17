@@ -6,10 +6,11 @@ local inference system for confidence-aware reasoning with early termination.
 """
 
 import logging
-from typing import List, Dict, Any, Tuple, Optional
+from typing import Any, Dict, List, Optional, Tuple
+
 from transformers import PreTrainedModel, PreTrainedTokenizer
 
-from .processor import DeepConfProcessor, DEFAULT_CONFIG
+from .processor import DEFAULT_CONFIG, DeepConfProcessor
 
 logger = logging.getLogger(__name__)
 

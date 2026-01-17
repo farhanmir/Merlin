@@ -5,10 +5,10 @@ Generic implementation that generates multiple candidates and selects
 the most common response through simple voting.
 """
 
-import re
 import logging
-from typing import Tuple, Dict, Any, List, Optional
+import re
 from collections import Counter
+from typing import Any, Dict, Tuple
 
 logger = logging.getLogger(__name__)
 

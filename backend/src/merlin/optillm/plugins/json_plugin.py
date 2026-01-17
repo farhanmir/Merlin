@@ -1,10 +1,11 @@
-from typing import Tuple, Dict, Any, Optional
-import logging
-import outlines
 import json
+import logging
+from typing import Any, Dict, Optional, Tuple
+
+import outlines
 import torch
 from pydantic import BaseModel, create_model
-from transformers import AutoTokenizer, AutoModelForCausalLM
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
 # Plugin identifier
 SLUG = "json"
@@ -127,7 +128,7 @@ def extract_schema_from_response_format(response_format: Dict[str, Any]) -> Opti
                     return json.dumps(schema_data["schema"])
                 return json.dumps(schema_data)
                 
-        logger.warning(f"Could not extract valid schema from response_format")
+        logger.warning("Could not extract valid schema from response_format")
         return None
     except Exception as e:
         logger.error(f"Error extracting schema from response_format: {str(e)}")

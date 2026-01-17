@@ -13,13 +13,13 @@ Key Features:
 - Configurable batch size and wait time
 """
 
-import threading
-import queue
-import time
 import logging
-from typing import Dict, List, Any, Tuple, Optional
+import queue
+import threading
+import time
 from concurrent.futures import Future
 from dataclasses import dataclass
+from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 

@@ -5,13 +5,14 @@ Enables agents to share reasoning strategies and adapt approaches collaborativel
 
 import asyncio
 import logging
-from typing import Dict, Any, List, Tuple, Optional
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
-from concurrent.futures import ThreadPoolExecutor
-from collections import defaultdict
+from typing import Any, Dict, List, Optional, Tuple
 
 from optillm import conversation_logger
+
 from .workspace import AgentSolution, MARSWorkspace
 
 logger = logging.getLogger(__name__)

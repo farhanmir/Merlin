@@ -2,10 +2,11 @@
 
 from datetime import datetime, timezone
 
-from merlin.db.workflow_models import Workflow, WorkflowStatus, WorkflowStep
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+
+from merlin.db.workflow_models import Workflow, WorkflowStatus, WorkflowStep
 
 
 class WorkflowRepository:

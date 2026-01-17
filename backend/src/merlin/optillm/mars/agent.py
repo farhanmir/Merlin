@@ -3,14 +3,14 @@ MARS Agent implementation with OpenRouter reasoning API
 """
 
 import logging
-from typing import Dict, Any, Tuple
 from datetime import datetime
-import random
+from typing import Any, Dict, Tuple
+
 from .prompts import (
-    MATHEMATICAL_SYSTEM_PROMPT,
     AGENT_EXPLORATION_PROMPT,
+    IMPROVEMENT_PROMPT,
+    MATHEMATICAL_SYSTEM_PROMPT,
     VERIFICATION_PROMPT,
-    IMPROVEMENT_PROMPT
 )
 from .workspace import AgentSolution, VerificationResult
 

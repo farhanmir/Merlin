@@ -4,7 +4,6 @@ from difflib import SequenceMatcher
 from typing import Dict, List
 
 from merlin import optillm
-from merlin.optillm import conversation_logger
 
 logger = logging.getLogger(__name__)
 

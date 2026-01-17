@@ -1,9 +1,9 @@
+import json
 import logging
 import re
 from typing import List, Tuple
-import json
+
 from merlin import optillm
-from merlin.optillm import conversation_logger
 
 # Setup logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')

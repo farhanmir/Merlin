@@ -1,8 +1,9 @@
-import torch
-import random
-from transformers import PreTrainedModel, PreTrainedTokenizer, DynamicCache
-from typing import Tuple, Dict, Any, List
 import logging
+import random
+from typing import Any, Dict, List
+
+import torch
+from transformers import DynamicCache, PreTrainedModel, PreTrainedTokenizer
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)

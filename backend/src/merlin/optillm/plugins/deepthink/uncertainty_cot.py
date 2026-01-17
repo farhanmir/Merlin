@@ -5,12 +5,11 @@ This module implements uncertainty-routed CoT that generates multiple reasoning 
 evaluates confidence through consistency, and routes to either majority voting or greedy decoding.
 """
 
-import re
 import logging
-import json
-from typing import List, Dict, Any, Tuple
+import re
 from collections import Counter
 from difflib import SequenceMatcher
+from typing import Any, Dict, List
 
 logger = logging.getLogger(__name__)
 

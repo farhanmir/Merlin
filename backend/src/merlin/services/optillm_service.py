@@ -7,6 +7,8 @@ from collections import deque
 from typing import Any, Callable
 
 from fastapi import HTTPException
+from openai import APIError, OpenAI, RateLimitError
+
 from merlin.optillm.bon import best_of_n_sampling
 
 # NOTE: CePO disabled - requires math_verify and conversation_logger dependencies
@@ -24,7 +26,6 @@ from merlin.optillm.plansearch import plansearch
 from merlin.optillm.rstar import RStar
 from merlin.optillm.rto import round_trip_optimization
 from merlin.optillm.self_consistency import advanced_self_consistency_approach
-from openai import APIError, OpenAI, RateLimitError
 
 logger = logging.getLogger(__name__)
 

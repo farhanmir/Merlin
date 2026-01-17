@@ -5,11 +5,12 @@ This module implements the AutoThink processor for controlled thinking
 with query complexity classification and steering vectors.
 """
 
-import torch
-import random
 import logging
-from transformers import PreTrainedModel, PreTrainedTokenizer, DynamicCache
-from typing import Dict, List, Any, Optional, Union, Tuple
+import random
+from typing import Any, Dict, List, Tuple
+
+import torch
+from transformers import DynamicCache, PreTrainedModel, PreTrainedTokenizer
 
 from .classifier import ComplexityClassifier
 from .steering import SteeringVectorManager, install_steering_hooks, remove_steering_hooks

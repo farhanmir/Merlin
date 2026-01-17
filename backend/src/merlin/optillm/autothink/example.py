@@ -5,12 +5,12 @@ Example usage of AutoThink.
 This script demonstrates how to use AutoThink with a language model.
 """
 
-import torch
 import argparse
 import logging
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
+import torch
 from optillm.autothink import autothink_decode
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
 # Set up logging
 logging.basicConfig(

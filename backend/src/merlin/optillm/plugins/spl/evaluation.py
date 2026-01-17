@@ -4,19 +4,16 @@ Functions for evaluating strategies in the System Prompt Learning (SPL) plugin.
 
 import logging
 from datetime import datetime
-from typing import Dict, List, Optional, Tuple, Any
+from typing import Any, Dict, List, Optional
 
-from optillm.plugins.spl.strategy import Strategy
-from optillm.plugins.spl.utils import extract_thinking
-from optillm.plugins.spl.prompts import (
-    STRATEGY_EVALUATION_PROMPT,
-    STRATEGY_REFINEMENT_PROMPT
-)
 from optillm.plugins.spl.config import (
     DEFAULT_MAX_TOKENS,
     MAX_STRATEGIES_FOR_INFERENCE,
-    MIN_SUCCESS_RATE_FOR_INFERENCE
+    MIN_SUCCESS_RATE_FOR_INFERENCE,
 )
+from optillm.plugins.spl.prompts import STRATEGY_EVALUATION_PROMPT, STRATEGY_REFINEMENT_PROMPT
+from optillm.plugins.spl.strategy import Strategy
+from optillm.plugins.spl.utils import extract_thinking
 
 # Setup logging
 logger = logging.getLogger(__name__)

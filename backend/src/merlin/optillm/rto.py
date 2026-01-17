@@ -1,7 +1,7 @@
-import re
 import logging
+import re
+
 from merlin import optillm
-from merlin.optillm import conversation_logger
 
 logger = logging.getLogger(__name__)
 

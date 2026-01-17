@@ -1,20 +1,22 @@
 from functools import partial
-from typing import Tuple, List
+from typing import List, Tuple
 
-from .utils import (
-    CBLog,
-    LongCepoConfig,
-    get_prompt_response,
-    concurrent_map,
-    logger,
-    loop_until_match,
-)
 from .chunking import (
     chunk_context,
     get_prompt_length,
 )
+from .utils import (
+    CBLog,
+    LongCepoConfig,
+    concurrent_map,
+    get_prompt_response,
+    logger,
+    loop_until_match,
+)
 
-format_chunk_list = lambda chunk_list: [
+
+def format_chunk_list(chunk_list):
+    return [
     f"Information of Chunk {index}:\n{doc}\n" for index, doc in enumerate(chunk_list)
 ]
 

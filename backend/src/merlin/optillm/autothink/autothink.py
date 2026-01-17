@@ -6,7 +6,8 @@ query complexity classification with steering vectors to enhance reasoning.
 """
 
 import logging
-from typing import Dict, List, Any, Optional
+from typing import Any, Dict, List, Optional
+
 from transformers import PreTrainedModel, PreTrainedTokenizer
 
 from .processor import AutoThinkProcessor as InternalProcessor

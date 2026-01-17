@@ -2,22 +2,19 @@
 Functions for generating strategies in the System Prompt Learning (SPL) plugin.
 """
 
-import uuid
 import logging
-from typing import Tuple, Optional, List, Dict, Any
+import uuid
+from typing import List, Optional, Tuple
 
+from optillm.plugins.spl.config import (
+    DEFAULT_MAX_TOKENS,
+    MAX_STRATEGIES_PER_TYPE,
+    STRATEGY_CREATION_THRESHOLD,
+    VALID_PROBLEM_TYPES,
+)
+from optillm.plugins.spl.prompts import PROBLEM_CLASSIFICATION_PROMPT, STRATEGY_GENERATION_PROMPT
 from optillm.plugins.spl.strategy import Strategy, StrategyDatabase
 from optillm.plugins.spl.utils import extract_thinking
-from optillm.plugins.spl.prompts import (
-    PROBLEM_CLASSIFICATION_PROMPT,
-    STRATEGY_GENERATION_PROMPT
-)
-from optillm.plugins.spl.config import (
-    VALID_PROBLEM_TYPES,
-    DEFAULT_MAX_TOKENS,
-    STRATEGY_CREATION_THRESHOLD,
-    MAX_STRATEGIES_PER_TYPE
-)
 
 # Setup logging
 logger = logging.getLogger(__name__)

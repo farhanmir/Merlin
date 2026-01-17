@@ -4,11 +4,12 @@ MARS Verification system implementing 5-pass verification threshold with paralle
 
 import asyncio
 import logging
-from typing import Dict, List, Any, Tuple
-from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
-from .workspace import MARSWorkspace, AgentSolution, VerificationResult
+from datetime import datetime
+from typing import Any, Dict, List
+
 from .agent import MARSAgent
+from .workspace import AgentSolution, MARSWorkspace
 
 logger = logging.getLogger(__name__)
 

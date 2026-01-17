@@ -1,9 +1,10 @@
 from datetime import datetime, timezone
 from typing import Optional
 
-from merlin.db.models import ApiKey
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from merlin.db.models import ApiKey
 
 
 class ApiKeyRepository:

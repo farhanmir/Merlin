@@ -10,7 +10,8 @@ The plugin orchestrates web search, URL fetching, and memory synthesis to provid
 comprehensive research responses using an iterative refinement approach.
 """
 
-from typing import Tuple, Dict, Optional
+from typing import Dict, Optional, Tuple
+
 from optillm.plugins.deep_research import DeepResearcher
 
 SLUG = "deep_research"
@@ -29,7 +30,6 @@ class DeepResearchClientWrapper:
     def _detect_client_type(self):
         """Detect the type of client based on class name"""
         class_name = self.client.__class__.__name__
-        module_name = self.client.__class__.__module__
         
         # Check for OpenAI-compatible clients (OpenAI, Cerebras, AzureOpenAI)
         if 'OpenAI' in class_name or 'Cerebras' in class_name:

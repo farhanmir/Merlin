@@ -1,7 +1,8 @@
+from typing import Dict, List, Tuple
+
 import torch
 from transformers import PreTrainedModel, PreTrainedTokenizer
-from typing import List, Tuple, Dict, Optional
-import numpy as np
+
 
 def get_device():
     if torch.backends.mps.is_available():

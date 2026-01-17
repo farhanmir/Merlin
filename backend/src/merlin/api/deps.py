@@ -2,6 +2,8 @@ from typing import Annotated
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from merlin.core.config import Settings, get_settings
 from merlin.core.security import decode_access_token
 from merlin.db.session import get_session
@@ -9,7 +11,6 @@ from merlin.repositories.chat_repo import ChatMessageRepository
 from merlin.repositories.key_repo import ApiKeyRepository
 from merlin.services.external_api_service import ExternalAPIService
 from merlin.services.optillm_service import OptiLLMService
-from sqlalchemy.ext.asyncio import AsyncSession
 
 # Re-export for convenience
 SessionDep = Annotated[AsyncSession, Depends(get_session)]

@@ -1,10 +1,10 @@
+import os
 import re
-from typing import Tuple, List
+import tempfile
+from typing import List, Tuple
+
 import nbformat
 from nbconvert.preprocessors import ExecutePreprocessor
-import os
-import tempfile
-import json
 
 SLUG = "executecode"
 

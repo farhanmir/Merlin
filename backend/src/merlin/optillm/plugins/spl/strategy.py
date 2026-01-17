@@ -6,20 +6,18 @@ import json
 import logging
 import os
 from datetime import datetime
-from typing import Dict, List, Optional, Tuple, Any, Union
-
-import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+from typing import Any, Dict, List, Optional, Tuple
 
 from optillm.plugins.spl.config import (
-    STRATEGY_DB_PATH,
-    STRATEGY_METRICS_PATH,
-    VALID_PROBLEM_TYPES,
     MAX_STRATEGIES_PER_TYPE,
     STRATEGY_CREATION_THRESHOLD,
+    STRATEGY_DB_PATH,
     STRATEGY_MERGING_THRESHOLD,
+    STRATEGY_METRICS_PATH,
+    VALID_PROBLEM_TYPES,
 )
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 # Setup logging
 logger = logging.getLogger(__name__)

@@ -1,9 +1,10 @@
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends
-from merlin.api.deps import get_session
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from merlin.api.deps import get_session
 
 router = APIRouter()
 

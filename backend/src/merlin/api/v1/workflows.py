@@ -1,6 +1,8 @@
 """Workflow API endpoints for agentic multi-step task execution."""
 
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from merlin.api.deps import ExternalAPIDep, get_session
 from merlin.db.workflow_models import StepType, WorkflowStep
 from merlin.repositories.workflow_repo import WorkflowRepository
@@ -15,7 +17,6 @@ from merlin.schemas.workflow import (
 from merlin.services.external_api_service import ExternalAPIService
 from merlin.services.optillm_service import OptiLLMService
 from merlin.services.workflow_service import WorkflowOrchestrator
-from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter()
 

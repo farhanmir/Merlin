@@ -1,13 +1,11 @@
+import asyncio
+import logging
 import math
 import random
-import logging
-from typing import List, Dict, Any, Tuple
 import re
-import asyncio
-import aiohttp
-from concurrent.futures import ThreadPoolExecutor
+from typing import List, Tuple
+
 from merlin import optillm
-from merlin.optillm import conversation_logger
 
 # Set up logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')

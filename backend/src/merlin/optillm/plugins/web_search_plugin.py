@@ -1,19 +1,19 @@
+import random
 import re
 import time
-import json
-import random
-from typing import Tuple, List, Dict, Optional
+from typing import Dict, List, Optional, Tuple
+from urllib.parse import quote_plus
+
 from selenium import webdriver
+from selenium.common.exceptions import NoSuchElementException, TimeoutException, WebDriverException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.common.action_chains import ActionChains
-from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException, WebDriverException, NoSuchElementException
+from selenium.webdriver.support.ui import WebDriverWait
 from webdriver_manager.chrome import ChromeDriverManager
-from urllib.parse import quote_plus
 
 SLUG = "web_search"
 
@@ -444,7 +444,7 @@ class GoogleSearcher:
                         print(f"Failed to parse result {i+1}")
                         continue
                         
-                except Exception as e:
+                except Exception:
                     # Skip problematic results
                     continue
             

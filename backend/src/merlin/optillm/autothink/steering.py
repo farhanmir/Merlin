@@ -5,13 +5,13 @@ This module provides functionality to load and apply steering vectors
 from Hugging Face datasets during inference.
 """
 
-import torch
+import json
 import logging
 import random
-import json
+from typing import Any, Dict, List, Optional, Tuple
+
 import datasets
-from typing import Dict, List, Any, Tuple, Optional, Union
-from collections import defaultdict
+import torch
 
 logger = logging.getLogger(__name__)
 

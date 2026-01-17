@@ -8,13 +8,12 @@ Implements the online mode algorithm with:
 - Weighted majority voting
 """
 
-import torch
 import logging
-import random
-from typing import List, Dict, Any, Optional, Tuple
-from transformers import PreTrainedModel, PreTrainedTokenizer, DynamicCache
 from collections import Counter, defaultdict
-import numpy as np
+from typing import Any, Dict, List, Tuple
+
+import torch
+from transformers import DynamicCache, PreTrainedModel, PreTrainedTokenizer
 
 from .confidence import ConfidenceCalculator, ConfidenceThresholdCalibrator
 
@@ -125,7 +124,7 @@ class DeepConfProcessor:
                 kv_cache = outputs.past_key_values
             
             # Calculate confidence for current token
-            token_confidence = self.confidence_calculator.add_token_confidence(logits)
+            self.confidence_calculator.add_token_confidence(logits)
             
             # Check for early termination (only after minimum trace length)
             if (use_early_termination and 

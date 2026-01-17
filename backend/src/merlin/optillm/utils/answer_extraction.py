@@ -5,9 +5,10 @@ This module provides centralized answer extraction functionality using the math-
 as the primary parser with fallback patterns for various mathematical answer formats.
 """
 
-import re
 import logging
-from typing import Optional, Union, Any, Dict, List
+import re
+from typing import Any, Optional
+
 import math_verify
 
 logger = logging.getLogger(__name__)

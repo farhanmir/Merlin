@@ -2,9 +2,10 @@
 
 from typing import Optional
 
-from merlin.db.models import User
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from merlin.db.models import User
 
 
 class UserRepository:

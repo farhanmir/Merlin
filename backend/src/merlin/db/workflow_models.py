@@ -3,9 +3,10 @@
 from datetime import datetime, timezone
 from enum import Enum as PyEnum
 
-from merlin.db.models import Base
 from sqlalchemy import JSON, DateTime, Enum, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from merlin.db.models import Base
 
 
 def _utc_now():

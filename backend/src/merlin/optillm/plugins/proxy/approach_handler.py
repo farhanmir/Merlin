@@ -3,10 +3,10 @@ Dynamic handler for approaches and plugins - no hardcoding.
 """
 import importlib
 import importlib.util
-import logging
 import inspect
-from typing import Optional, Tuple, Dict, Any
+import logging
 from pathlib import Path
+from typing import Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -107,9 +107,9 @@ class ApproachHandler:
     def _discover_plugins(self):
         """Discover available plugins dynamically"""
         try:
-            import optillm
-            import os
             import glob
+
+            import optillm
             
             # Get plugin directories
             package_dir = Path(optillm.__file__).parent / 'plugins'

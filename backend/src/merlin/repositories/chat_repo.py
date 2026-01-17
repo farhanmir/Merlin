@@ -3,9 +3,10 @@
 import json
 from typing import List, Optional
 
-from merlin.db.models import ChatMessage
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from merlin.db.models import ChatMessage
 
 
 class ChatMessageRepository:

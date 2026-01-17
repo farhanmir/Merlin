@@ -6,9 +6,9 @@ using the adaptive-classifier model.
 """
 
 import logging
-from typing import Dict, Any, Tuple, Optional, List, Union
 import os
 import sys
+from typing import List, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,6 @@ class ComplexityClassifier:
             except ImportError:
                 logger.info("Installing adaptive-classifier library...")
                 os.system(f"{sys.executable} -m pip install adaptive-classifier")
-                import adaptive_classifier
             
             # Import the AdaptiveClassifier class
             from adaptive_classifier import AdaptiveClassifier

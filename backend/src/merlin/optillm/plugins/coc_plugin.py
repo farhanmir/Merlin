@@ -16,18 +16,15 @@ Key safety improvements:
 - Comprehensive error handling and recovery
 """
 
-import re
-import logging
-from typing import Tuple, Dict, Any, List
 import ast
-import traceback
-import math
-import importlib
-import json
+import logging
+import os
+import re
+import tempfile
+from typing import Any, List, Tuple
+
 import nbformat
 from nbconvert.preprocessors import ExecutePreprocessor
-import os
-import tempfile
 
 logger = logging.getLogger(__name__)
 

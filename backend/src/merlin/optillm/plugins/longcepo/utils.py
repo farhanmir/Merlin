@@ -1,8 +1,9 @@
 import logging
-from typing import Callable, List, Optional, Tuple
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from typing import Callable, List, Optional, Tuple
 
 from transformers import AutoTokenizer, PreTrainedTokenizerBase
+
 from .config import LongCepoConfig
 
 logger = logging.getLogger(__name__)
@@ -78,7 +79,8 @@ def concurrent_map(
         Tuple[List[str], CBLog]: List of responses (in original order) and updated log object.
     """
     result = [None] * len(context_chunks)
-    wrapped_gen_function = lambda index, *args: (index, gen_function(*args))
+    def wrapped_gen_function(index, *args):
+        return (index, gen_function(*args))
     with ThreadPoolExecutor(max_workers=workers) as executor:
         future_to_idx = {}
         for idx, chunk in enumerate(context_chunks):

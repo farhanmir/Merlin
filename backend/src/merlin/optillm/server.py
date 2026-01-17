@@ -1,41 +1,39 @@
 import argparse
+import asyncio
+import glob
+import importlib
+import json
 import logging
 import os
-import secrets
-import time
-from pathlib import Path
-from flask import Flask, request, jsonify
-from cerebras.cloud.sdk import Cerebras
-from openai import AzureOpenAI, OpenAI
-from flask import Response
-import json
-import importlib
-import glob
-import asyncio
 import re
-from concurrent.futures import ThreadPoolExecutor
-from typing import Tuple, Optional, Union, Dict, Any, List
-from importlib.metadata import version
+import secrets
 from dataclasses import fields
+from pathlib import Path
+from typing import Any, Dict, List, Tuple, Union
+
+import optillm.conversation_logger
+from cerebras.cloud.sdk import Cerebras
+from flask import Flask, Response, jsonify, request
+from openai import AzureOpenAI, OpenAI
+
+from merlin.optillm.batching import BatchingError, RequestBatcher
+from merlin.optillm.bon import best_of_n_sampling
+from merlin.optillm.cepo.cepo import CepoConfig, cepo, init_cepo_config
+from merlin.optillm.conversation_logger import ConversationLogger
+from merlin.optillm.cot_reflection import cot_reflection
+from merlin.optillm.leap import leap
+from merlin.optillm.mars import multi_agent_reasoning_system
 
 # Import approach modules
 from merlin.optillm.mcts import chat_with_mcts
-from merlin.optillm.bon import best_of_n_sampling
 from merlin.optillm.moa import mixture_of_agents
+from merlin.optillm.plansearch import plansearch
+from merlin.optillm.pvg import inference_time_pv_game
+from merlin.optillm.reread import re2_approach
+from merlin.optillm.rstar import RStar
 from merlin.optillm.rto import round_trip_optimization
 from merlin.optillm.self_consistency import advanced_self_consistency_approach
-from merlin.optillm.pvg import inference_time_pv_game
 from merlin.optillm.z3_solver import Z3SymPySolverSystem
-from merlin.optillm.rstar import RStar
-from merlin.optillm.cot_reflection import cot_reflection
-from merlin.optillm.plansearch import plansearch
-from merlin.optillm.leap import leap
-from merlin.optillm.reread import re2_approach
-from merlin.optillm.cepo.cepo import cepo, CepoConfig, init_cepo_config
-from merlin.optillm.mars import multi_agent_reasoning_system
-from merlin.optillm.batching import RequestBatcher, BatchingError
-from merlin.optillm.conversation_logger import ConversationLogger
-import optillm.conversation_logger
 
 # Setup logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -1108,6 +1106,7 @@ def main():
                 List of response dictionaries
             """
             import time
+
             from optillm.batching import BatchingError
             
             if not batch_requests:
@@ -1116,7 +1115,6 @@ def main():
             logger.info(f"Processing batch of {len(batch_requests)} requests")
             
             # Check if we can use true batching (all requests compatible and using 'none' approach)
-            can_use_true_batching = True
             first_req = batch_requests[0]
             
             # Check compatibility across all requests
@@ -1125,7 +1123,6 @@ def main():
                     req_data['approaches'] != first_req['approaches'] or
                     req_data['operation'] != first_req['operation'] or
                     req_data['model'] != first_req['model']):
-                    can_use_true_batching = False
                     break
             
             # For now, implement sequential processing but with proper infrastructure
@@ -1257,9 +1254,10 @@ def main():
     # Launch GUI if requested
     if server_config.get('launch_gui'):
         try:
-            import gradio as gr
             # Start server in a separate thread
             import threading
+
+            import gradio as gr
             server_thread = threading.Thread(target=app.run, kwargs={'host': '0.0.0.0', 'port': port})
             server_thread.daemon = True
             server_thread.start()

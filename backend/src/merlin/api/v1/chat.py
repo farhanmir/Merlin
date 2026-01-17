@@ -26,12 +26,12 @@ from typing import Any
 
 import httpx
 from fastapi import APIRouter, HTTPException, Request
+
 from merlin.api.deps import (
     ChatRepoDep,
     CurrentUserDep,
     KeyRepoDep,
     OptiLLMDep,
-    SessionDep,
     SettingsDep,
 )
 from merlin.core.rate_limit import limiter

@@ -2,7 +2,6 @@ import logging
 import re
 
 from merlin import optillm
-from merlin.optillm import conversation_logger
 
 logger = logging.getLogger(__name__)
 
@@ -130,7 +129,7 @@ def cot_reflection(
     thinking_match = re.search(r"<thinking>(.*?)</thinking>", full_response, re.DOTALL)
     output_match = re.search(r"<output>(.*?)(?:</output>|$)", full_response, re.DOTALL)
 
-    thinking = (
+    (
         thinking_match.group(1).strip()
         if thinking_match
         else "No thinking process provided."

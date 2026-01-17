@@ -6,7 +6,8 @@ for enhanced reasoning in large language models.
 """
 
 import logging
-from typing import Tuple, Dict, Any
+from typing import Any, Dict, Tuple
+
 from optillm.plugins.deepthink import SelfDiscover, UncertaintyRoutedCoT
 
 # Plugin identifier for optillm

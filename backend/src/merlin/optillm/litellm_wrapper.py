@@ -1,9 +1,9 @@
-import os
 import time
+from typing import Dict, List, Optional
+
 import litellm
 from litellm import completion
 from litellm.utils import get_valid_models
-from typing import List, Dict, Any, Optional
 
 # Configure litellm to drop unsupported parameters
 litellm.drop_params = True

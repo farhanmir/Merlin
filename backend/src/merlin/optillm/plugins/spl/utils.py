@@ -2,10 +2,9 @@
 Utility functions for the System Prompt Learning (SPL) plugin.
 """
 
-import re
-import uuid
 import logging
-from typing import Tuple, Optional, List, Dict, Any
+import re
+from typing import Any, List, Optional, Tuple
 
 from optillm.plugins.spl.prompts import STRATEGY_APPLICATION_PROMPT
 

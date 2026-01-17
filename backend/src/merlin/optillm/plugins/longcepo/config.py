@@ -1,12 +1,12 @@
 from dataclasses import dataclass
 
 from optillm.plugins.longcepo.prompts import (
-    MAPREDUCE_SYSTEM_PROMPT,
-    QUERY_FORMAT_PROMPT,
-    PLANNING_SYSTEM_PROMPT,
-    MAP_PROMPT,
-    REDUCE_PROMPT,
     COLLAPSE_PROMPT,
+    MAP_PROMPT,
+    MAPREDUCE_SYSTEM_PROMPT,
+    PLANNING_SYSTEM_PROMPT,
+    QUERY_FORMAT_PROMPT,
+    REDUCE_PROMPT,
     SUMMARY_PROMPT,
 )
 

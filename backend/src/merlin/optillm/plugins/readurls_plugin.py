@@ -1,9 +1,9 @@
 import re
-from typing import Tuple, List, Optional
-import requests
-import os
-from bs4 import BeautifulSoup
+from typing import List, Optional, Tuple
 from urllib.parse import urlparse
+
+import requests
+from bs4 import BeautifulSoup
 from optillm import __version__, server_config
 
 SLUG = "readurls"
